@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: trf__fpa__banking_blackrock_mmf
+    description: "Table lists daily cash balances and net interest accruals as reported by Blackrock"
+    columns:
+      - name: date_day
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: cash_balance_ext
+        description: '{{ doc("mmf_cash_balance_ext") }}'
+      - name: daily_accrual_ext
+        description: '{{ doc("mmf_blackrock_daily_accrual_ext") }}'
+      - name: net_yield_365
+        description: '{{ doc("mmf_blackrock_net_yield") }}'
+  - name: trf__fpa__banking_customer_interest_rates
+    description: "Daily data on interest rates earned by customers, grouped by jurisdiction and cohort month"
+    columns:
+      - name: date_day
+      - name: jurisdiction
+      - name: cohort_month
+        description: '{{ doc("cohort_month") }}'
+      - name: interest_rate_name
+        description: '{{ doc("user_interest_rate") }}'
+      - name: pre_accrual_balance
+        description: '{{ doc("pre_accrual_cash_balance") }}'
+      - name: accrual_amount
+        description: '{{ doc("accrual_amount") }}'
+  - name: trf__fpa__banking_escrow_account_balances
+    description: "Daily EOD cash balances and balance changes in all escrow accounts at our partner banks"
+    columns:
+      - name: date_day
+      - name: gl_accountname
+        description: '{{ doc("gl_accountname") }}'
+      - name: description
+        description: '{{ doc("gl_description") }}'
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: account_type
+        description: '{{ doc("escrow_account_type") }}'
+      - name: escrow_sub_type
+        description: '{{ doc("escrow_sub_type") }}'
+      - name: payin_amount
+        description: '{{ doc("payin_amount_escrow") }}'
+      - name: payout_amount
+        description: '{{ doc("payout_amount_escrow") }}'
+      - name: net_sweeper_amount
+        description: '{{ doc("net_sweeper_amount") }}'
+      - name: other_amount
+        description: '{{ doc("other_amount_escrow") }}'
+      - name: net_balance_change
+        description: '{{ doc("balance_change") }}'
+      - name: balance_eod
+        description: '{{ doc("cash_balance_eod") }}'
+  - name: trf__fpa__banking_escrow_balances
+    description: "Daily EOD cash balances and balance changes at our escrow partner banks"
+    columns:
+      - name: date_day
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: payin_amount
+        description: '{{ doc("payin_amount_escrow") }}'
+      - name: payout_amount
+        description: '{{ doc("payout_amount_escrow") }}'
+      - name: net_sweeper_amount
+        description: '{{ doc("net_sweeper_amount") }}'
+      - name: other_amount
+        description: '{{ doc("other_amount_escrow") }}'
+      - name: net_balance_change
+        description: '{{ doc("balance_change") }}'
+      - name: balance_eod
+        description: '{{ doc("cash_balance_eod") }}'
+  - name: trf__fpa__banking_escrow_interest_tiers
+    description: "Daily overview of cash balances, interest, and haircuts in the contractually agreed tiers at our escrow partners"
+    columns:
+      - name: date_day
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: tier_num
+        description: '{{ doc("escrow_tier_num") }}'
+      - name: lower_bound
+        description: '{{ doc("escrow_tier_lower_bound") }}'
+      - name: upper_bound
+        description: '{{ doc("escrow_tier_upper_bound") }}'
+      - name: tier_size
+        description: '{{ doc("escrow_tier_size") }}'
+      - name: tier_balance
+        description: '{{ doc("escrow_tier_balance") }}'
+      - name: interest_rate_name
+        description: '{{ doc("interest_rate_name") }}'
+      - name: interest_rate
+        description: '{{ doc("interest_rate") }}'
+      - name: interest
+        description: '{{ doc("total_gross_interest") }}'
+      - name: haircut_rate
+        description: '{{ doc("haircut_rate") }}'
+      - name: haircut
+        description: '{{ doc("total_haircut") }}'
+      - name: net_interest
+        description: '{{ doc("net_interest") }}'
+      - name: net_interest_rate
+        description: '{{ doc("net_interest_rate") }}'
+  - name: trf__fpa__banking_pbb_update_list_daily
+    description: "Daily overview of users with TR IBANs; used for determining manual partner bank balance cap updates"
+    columns:
+      - name: date_day
+      - name: auth_account_id
+      - name: cao_account_number
+        description: Account number used by Banking Ops team
+      - name: bank_balance
+        description: User cash balance excluding MMF cash
+      - name: mmf_balance
+        description: Users cash balance held in MMFs
+      - name: pbb_cap
+        description: Partner bank balance cap; cash exceeding this cap will be moved to MMF
+      - name: pbb_update_day
+        description: Day of most recent manual PBB Cap update
+      - name: pbb_has_been_updated
+        description: States whether PBB Cap has been updated in the current cycle (which started 16-Dec-24)
+      - name: pbb_cap_update_factor
+        description: Factor by which the current PBB Cap will be multiplied to calculate the new cap; will be 1 if PBB Cap has been updated this cycle already
+      - name: user_to_be_updated
+        description: States wether this user's PBB Cap will be updated this cycle (i.e. update factor is not 1)
+      - name: pbb_cap_adj
+        description: Adjusted PBB Cap following application of the factor
+      - name: mmf_shift_expected
+        description: Expected shift of cash into MMF following update of the PBB Cap
+  - name: trf__fpa__banking_sepa_transfers
+    description: "Table lists all incoming and outgoing SEPA transfers of users with a TR IBAN"
+    columns:
+      - name: sepa_created_at
+      - name: auth_account_id
+      - name: direction
+        description: Either INCOMING or OUTGOING
+      - name: outgoing_type
+        description: Only relevant for outgoing transfers; REGULAR, SCHEDULED, or DIRECT_DEBIT
+      - name: tp_method
+      - name: sepa_instant_transfer_id
+      - name: tp_state
+      - name: amount
+        description: Will be negative for outgoing transfers
+      - name: is_reference_account
+      - name: booking_created_at

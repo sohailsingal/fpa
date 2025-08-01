@@ -1,0 +1,215 @@
+version: 2
+
+models:
+  - name: mrt__fpa__banking_escrow_interest_monthly
+    description: "Table lists cash balances, interest earned, haircuts paid and corresponding annual rates aggregated at the escrow partner level on a monthly basis"
+    columns:
+      - name: calendar_month
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: average_cash_balance
+        description: '{{ doc("average_total_cash_balance") }}'
+      - name: interest_received
+        description: '{{ doc("total_gross_interest") }}'
+      - name: haircut_paid
+        description: '{{ doc("total_haircut") }}'
+      - name: net_interest_received
+        description: '{{ doc("net_interest") }}'
+      - name: days_in_month
+        description: '{{ doc("length_of_month_in_days") }}'
+      - name: interest_rate_received
+        description: '{{ doc("interest_rate_on_total_balance") }}'
+      - name: haircut_rate_paid
+        description: '{{ doc("haircut_rate_on_total_balance") }}'
+      - name: net_interest_rate_received
+        description: '{{ doc("net_interest_rate_on_total_balance") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_escrow_interest
+    description: "Table lists cash balances, interest earned, haircuts paid and corresponding annual rates aggregated at the escrow partner level on a daily basis"
+    columns:
+      - name: date_day
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: total_balance
+        description: '{{ doc("cash_balance_eod") }}'
+      - name: interest_cap
+        description: '{{ doc("escrow_interest_cap") }}'
+      - name: interest_bearing_balance
+        description: '{{ doc("interest_earning_balance") }}'
+      - name: total_interest
+        description: '{{ doc("total_gross_interest") }}'
+      - name: total_haircut
+        description: '{{ doc("total_haircut") }}'
+      - name: total_net_interest
+        description: '{{ doc("net_interest") }}'
+      - name: interest_rate_on_interest_earning_balance
+        description: '{{ doc("interest_rate_on_interest_earning_balance") }}'
+      - name: haircut_rate_on_interest_earning_balance
+        description: '{{ doc("haircut_rate_on_interest_earning_balance") }}'
+      - name: net_interest_rate_on_interest_earning_balance
+        description: '{{ doc("net_interest_rate_on_interest_earning_balance") }}'
+      - name: balance_above_cap
+        description: '{{ doc("balance_above_cap") }}'
+      - name: interest_rate_on_total_balance
+        description: '{{ doc("interest_rate_on_total_balance") }}'
+      - name: haircut_rate_on_total_balance
+        description: '{{ doc("haircut_rate_on_total_balance") }}'
+      - name: net_interest_rate_on_total_balance
+        description: '{{ doc("net_interest_rate_on_total_balance") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_interest_rates
+    description: "A table listing daily values of various interest rates over time"
+    columns:
+      - name: date_day
+      - name: interest_rate_name
+        description: '{{ doc("interest_rate_name") }}'
+      - name: interest_rate
+        description: '{{ doc("interest_rate") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_interest
+    description: "Daily overview of TR net interest earnings and its different components"
+    columns:
+      - name: date_day
+      - name: cash_escrow
+        description: '{{ doc("total_cash_escrow") }}'
+      - name: interest_escrow
+        description: '{{ doc("total_interest_escrow") }}'
+      - name: fees_escrow
+        description: '{{ doc("total_fees_escrow") }}'
+      - name: cash_mmf
+        description: '{{ doc("total_cash_mmf") }}'
+      - name: interest_mmf
+        description: '{{ doc("total_interest_mmf") }}'
+      - name: fees_mmf
+        description: '{{ doc("total_fees_mmf") }}'
+      - name: total_cash_balance
+        description: '{{ doc("total_cash") }}'
+      - name: total_gross_interest
+        description: '{{ doc("total_gross_interest") }}'
+      - name: total_fees
+        description: '{{ doc("total_fees") }}'
+      - name: total_net_interest
+        description: '{{ doc("total_net_interest") }}'
+      - name: customer_interest
+        description: '{{ doc("total_customer_interest") }}'
+      - name: net_interest_margin
+        description: '{{ doc("net_interest_margin") }}'
+      - name: total_gross_interest_rate
+        description: '{{ doc("total_gross_interest_rate") }}'
+      - name: total_fees_rate
+        description: '{{ doc("total_fees_rate") }}'
+      - name: total_net_interest_rate
+        description: '{{ doc("total_net_interest_rate") }}'
+      - name: total_customer_interest_rate
+        description: '{{ doc("total_customer_interest_rate") }}'
+      - name: total_net_interest_margin_rate
+        description: '{{ doc("total_net_interest_margin_rate") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_mmf_interest_monthly
+    description:
+      MMF interest calculations by calendar month
+    columns:
+      - name: calendar_month
+      - name: fund_provider
+        description: '{{ doc("fund_provider") }}'
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: average_balance
+        description: '{{ doc("average_total_cash_balance") }}'
+      - name: interest_total
+        description: '{{ doc("total_gross_interest") }}'
+      - name: net_fees_total
+        description: '{{ doc("net_mmf_fees") }}'
+      - name: net_interest_total
+        description: '{{ doc("net_interest") }}'
+      - name: days_in_month
+        description: '{{ doc("length_of_month_in_days") }}'
+      - name: interest_rate
+        description: '{{ doc("total_gross_interest_rate") }}'
+      - name: net_fee_rate
+        description: '{{ doc("total_fees_rate") }}'
+      - name: net_interest_rate
+        description: '{{ doc("total_net_interest_rate") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_mmf_interest
+    description:
+      Daily MMF interest calculations by fund
+    columns:
+      - name: date_day
+      - name: fund_provider
+        description: '{{ doc("fund_provider") }}'
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: buy_amount
+        description: '{{ doc("mmf_buy_amount") }}'
+      - name: sell_amount
+        description: '{{ doc("mmf_sell_amount") }}'
+      - name: balance_eod
+        description: '{{ doc("cash_balance_eod") }}'
+      - name: gross_interest
+        description: '{{ doc("total_gross_interest") }}'
+      - name: fund_expenses
+        description: '{{ doc("mmf_fund_expenses") }}'
+      - name: rebate
+        description: '{{ doc("mmf_rebates") }}'
+      - name: other_fees
+        description: '{{ doc("mmf_other_fees") }}'
+      - name: net_fees
+        description: '{{ doc("net_mmf_fees") }}'
+      - name: net_interest
+        description: '{{ doc("net_interest") }}'
+      - name: gross_interest_rate_365
+        description: '{{ doc("total_gross_interest_rate") }}'
+      - name: ter_365
+        description: '{{ doc("mmf_ter") }}'
+      - name: rebate_rate_365
+        description: '{{ doc("mmf_rebate_rate") }}'
+      - name: other_fees_rate_365
+        description: '{{ doc("mmf_other_fees_rate") }}'
+      - name: net_fee_rate_365
+        description: '{{ doc("total_fees_rate") }}'
+      - name: net_interest_rate_365
+        description: '{{ doc("total_net_interest_rate") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique
+  - name: mrt__fpa__banking_user_interest_cohorts
+    description: "Cash balances and interest activation for weekly OBC cohorts"
+    columns:
+      - name: week_start_date
+      - name: cohort
+        description: '{{ doc("cohort_week") }}'
+      - name: week_num_relative
+        description: '{{ doc("week_num_relative") }}'
+      - name: interest_active
+        description: '{{ doc("interest_active") }}'
+      - name: cohort_size
+      - name: total_cash
+        description: '{{ doc("total_user_cash") }}'
+      - name: dbt_surrogate_key
+        description: 'Automatically generated surrogate key'
+        tests:
+          - not_null
+          - unique

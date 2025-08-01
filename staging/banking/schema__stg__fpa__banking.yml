@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg__fpa__banking_blackrock_mmf
+    description: "Table with MMF data from Blackrock"
+    columns:
+      - name: date_day
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: cash_balance
+        description: '{{ doc("mmf_cash_balance_ext") }}'
+      - name: daily_accrual
+        description: '{{ doc("mmf_blackrock_daily_accrual_ext") }}'
+  - name: stg__fpa__banking_escrow_interest_tiers
+    description: "One to one copy of the escrow tier seed, which contains data for interest tiers with our escrow partners"
+    columns:
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: start_date
+        description: '{{ doc("fee_start_date") }}'
+      - name: end_date
+        description: '{{ doc("fee_end_date") }}'
+      - name: interest_tier_max
+        description: '{{ doc("escrow_tier_upper_bound") }}'
+      - name: interest_rate_name
+        description: '{{ doc("interest_rate_name") }}'
+      - name: interest_discount
+        description: '{{ doc("haircut_rate") }}'
+  - name: stg__fpa__banking_mmf_fees
+    description: "One to one copy of the GSheet based MMF fees seed, which contains data for money market fund fees"
+    columns:
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: start_date
+        description: '{{ doc("fee_start_date") }}'
+      - name: end_date
+        description: '{{ doc("fee_end_date") }}'
+      - name: fee_tier_max
+        description: '{{ doc("mmf_fee_tier_max") }}'
+      - name: ter_365
+        description: '{{ doc("mmf_ter") }}'
+      - name: rebate_365
+        description: '{{ doc("mmf_rebate_rate") }}'
+      - name: fee_365
+        description: '{{ doc("mmf_other_fees_rate") }}'
+  - name: stg__fpa__banking_money_market_funds
+    description: "One to one copy of the GSheet based MMF seed, which lists the MMFs used by TR"
+    columns:
+      - name: fund_provider
+        description: '{{ doc("fund_provider") }}'
+      - name: money_market_fund
+        description: '{{ doc("money_market_fund") }}'
+      - name: fund_name
+        description: Full name of the MMF
+  - name: stg__fpa__banking_partner_bank_accounts
+    description: "Lists the accounts we have at partner banks"
+    columns:
+      - name: escrow_partner
+        description: '{{ doc("escrow_short_name") }}'
+      - name: gl_accountname
+        description: '{{ doc("gl_accountname") }}'
+      - name: account_type
+        description: '{{ doc("escrow_account_type") }}'
+      - name: escrow_sub_type
+        description: '{{ doc("escrow_sub_type") }}'
+      - name: public_iban
+  - name: stg__fpa__banking_partner_banks
+    description: "List of TR's escrow partners"
+    columns:
+      - name: short_name
+        description: '{{ doc("escrow_short_name") }}'
+      - name: clean_name
+        description: Clean name of the escrow partner

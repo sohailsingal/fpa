@@ -1,0 +1,7 @@
+{{ config(
+    snowflake_warehouse = env_var('WAREHOUSE_L', 'FINANCE__PIPELINES__L')
+) }}
+
+select
+            *
+from        {{ ref('partner_bank_accounts') }}

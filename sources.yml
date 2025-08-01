@@ -1,0 +1,143 @@
+sources:
+  - name: fpa_table_seeds
+    schema: FPA_STAGING
+    database: "{{ env_var('SOURCE_TEAMS','TEAMS_PRD') }}"
+    loader: S3
+    loaded_at_field: _filename_date
+    tables:
+      - name: cards_inventory_report
+        description: "External table from Google Sheet with weekly cards inventory report"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/cards_inventory_report/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: card_order_experience_survey
+        description: "External table from Google Sheet with card order experience survey"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/card_order_experience_survey/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: cards_physical_card_quality_survey
+        description: "External table from Google Sheet with physical card quality survey"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/cards_physical_card_quality_survey/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: blackrock_mmf
+        description: "External table from Google Sheet with raw daily data downloaded from Blackrock Cache Matrix"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/blackrock_mmf/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: money_market_funds
+        description: "External table from Google Sheet listing all money market funds used for Interest Plus"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/money_market_funds/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: mmf_fees
+        description: "External table from Google Sheet listing all fees, rebates, and relevant caps for money market funds"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_table_seeds/mmf_fees/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+  - name: fpa_core
+    schema: FPA_STAGING
+    database: "{{ env_var('SOURCE_TEAMS','TEAMS_PRD') }}"
+    loader: S3
+    loaded_at_field: _filename_date
+    tables:
+      - name: invoices
+        description: "External table from Google Sheet with invoice data"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/invoices/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: invoice_items
+        description: "External table from Google Sheet with invoice data"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/invoice_items/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: accounts
+        description: "External table from Google Sheet with SAP accounts"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/accounts/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: invoices_visa
+        description: "Consolidated table with all invoices received from Visa. Data taken from XLS-based invoices."
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/invoices_visa/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: fees
+        description: "External table from Google Sheet with banking and cards fees charged by various vendors."
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/fees/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: line_items
+        description: "External table from Google Sheet with list of line_items used in FPA Core model"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/line_items/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
+      - name: drivers
+        description: "External table from Google Sheet with list of drivers used in FPA Core model"
+        external:
+          location: "@TEAMS_PRD.EXTERNAL_GOOGLE_SHEETS.ALL/google_sheets/fpa/fpa_core/drivers/"  # reference an existing external stage
+          file_format: "( type = parquet )"
+          auto_refresh: true                 # requires configuring an event notification from Amazon S3 or Azure
+          partitions:
+            - name: _filename_date
+              data_type: date
+              expression: TO_DATE(SUBSTR(SPLIT_PART(METADATA$FILENAME, '__', 2), 1, 10), 'YYYY-MM-DD')
